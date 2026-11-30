@@ -72,23 +72,24 @@ function App() {
   return (
     <>
       <h1>Todo List</h1>
-      <input placeholder="Todo name" 
+      <input  className="input-todo"
+        placeholder="Todo name" 
         value={todoName}
         onChange={saveTodoName}
       />
-      <button onClick={addTodo}>
+      <button className="add-todo-button"  onClick={addTodo}>
         Add Task
       </button>
 
-      <button onClick={displayList}>
+      <button className="display-todo-button" onClick={displayList}>
         Display TodoList
       </button>
 
-      <button onClick={handleCompleteTask}>
+      <button className="completed-todo-button" onClick={handleCompleteTask}>
         Completed Tasks
       </button>
 
-      <button onClick={handlePendingTask}>
+      <button className="pending-todo-button" onClick={handlePendingTask}>
         Pending Tasks
       </button>
 
@@ -96,13 +97,14 @@ function App() {
         {showTodoList && filteredTasks.map((task) => {
           const index = todoList.indexOf(task);
           return (
-            <div key={index}>
+            <div className="tasks-container" key={index}>
               <input type='checkbox' 
                 checked={task.completed}
                 onChange={() => {handleTask(index)}}
               />
               <p>{task.name}</p>
-              <button onClick={() => {handleDeleteTask(index)}}>
+              <button className="delete-task-button"
+                onClick={() => {handleDeleteTask(index)}}>
                 Delete
               </button>
             </div>
