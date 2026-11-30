@@ -34,18 +34,19 @@ function App() {
       if(ind === index) {
         return {...task, completed: !task.completed}
       }
+      return task;
     })
 
     setTodoList(updatedList);
   }
   function handleCompleteTask() {
     setFilterTask('completed');
-    showTodoList(true);
+    setShowTodoList(true);
   }
 
   function handlePendingTask() {
     setFilterTask('pending');
-    showTodoList(true);
+    setShowTodoList(true);
   }
 
   function handleDeleteTask(index) {
