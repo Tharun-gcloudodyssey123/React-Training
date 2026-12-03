@@ -1,13 +1,12 @@
 import { useContext } from 'react'
-import { CountContext } from '../App'
+import { CounterContext } from './CounterContext'
 
 export function IncrementCounter() {
-    const { count, setCount } = useContext(CountContext)
+    const { dispatch } = useContext(CounterContext)
 
     return (
         <>
-            <button onClick={() => setCount(count + 1)}>Counter increment</button><br />
+            <button onClick={() => dispatch({ type: 'INCREMENT' })}>Counter increment</button><br />
         </>
-
     )
 }

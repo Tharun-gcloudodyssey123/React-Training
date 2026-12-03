@@ -1,14 +1,13 @@
-import { useState } from 'react'
-import { createContext } from 'react'
+import { CounterProvider } from './components/CounterProvider'
 import { IncrementCounter } from './components/IncrementCounter'
 import { DecrementCounter } from './components/DecrementCounter'
 import { ResetCounter } from './components/ResetCounter'
+import { Display } from './components/Display'
 import './App.css'
 
-export const CountContext = createContext()
+
 
 function App() {
-  const [count, setCount] = useState(0)
 
   // function handleClick() {
   //   setCount(count+1);
@@ -17,12 +16,12 @@ function App() {
   return (
     <>
       <h1>Context Counter</h1>
-      <CountContext.Provider value={{ count, setCount }}>
+      <CounterProvider>
         <IncrementCounter />
         <DecrementCounter />
         <ResetCounter />
-      </CountContext.Provider>
-      <p>Count: {count}</p>
+        <Display />
+      </CounterProvider>
     </>
   )
 }

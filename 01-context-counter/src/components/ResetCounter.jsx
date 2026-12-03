@@ -1,12 +1,12 @@
 import { useContext } from 'react'
-import { CountContext } from '../App'
+import { CounterContext } from './CounterContext'
 
 export function ResetCounter() {
-    const { setCount } = useContext(CountContext)
+    const { dispatch } = useContext(CounterContext)
 
     return (
         <>
-            <button onClick={() => setCount(0)}>Counter Reset</button><br />
+            <button onClick={() => dispatch({ type: 'RESET' })}>Counter Reset</button><br />
         </>
 
     )
