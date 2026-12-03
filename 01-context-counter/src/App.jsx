@@ -1,8 +1,5 @@
 import { CounterProvider } from './components/CounterProvider'
-import { IncrementCounter } from './components/IncrementCounter'
-import { DecrementCounter } from './components/DecrementCounter'
-import { ResetCounter } from './components/ResetCounter'
-import { Display } from './components/Display'
+import { Counter } from './components/Counter'
 import './App.css'
 
 
@@ -17,10 +14,7 @@ function App() {
     <>
       <h1>Context Counter</h1>
       <CounterProvider>
-        <IncrementCounter />
-        <DecrementCounter />
-        <ResetCounter />
-        <Display />
+        <Counter />
       </CounterProvider>
     </>
   )
