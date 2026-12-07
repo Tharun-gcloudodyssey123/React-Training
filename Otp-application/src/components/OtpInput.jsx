@@ -1,8 +1,7 @@
-import { useRef } from 'react';
+
 import './OtpInput.css';
 
-export function OtpInput({ otp, setOtp, setIsFilled }) {
-    const inputs = useRef([]);
+export function OtpInput({ otp, setOtp, setIsFilled, inputs }) {
     const refInput = [0, 1, 2, 3, 4, 5];
 
     function handleInput(event, index) {
